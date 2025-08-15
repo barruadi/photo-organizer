@@ -1,0 +1,12 @@
+# Python Stuff
+__pycache__/
+
+
+# Build Folders
+/build/
+/.vscode/
+/.github/
+
+
+# MacOS Specific
+.DS_Store
