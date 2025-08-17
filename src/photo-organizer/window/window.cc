@@ -9,6 +9,9 @@ namespace nwindow
         Title = title;
 
         mRender->init(this);
+        mUI->init(this);
+
+        mPhotoView = std::make_unique<nui::PhotoView>();
 
         return isRunning;
     }
@@ -17,11 +20,14 @@ namespace nwindow
     {
         // Pre-Render
         mRender->pre_render();
+        mUI->pre_render();
 
         // Render 
+        mPhotoView->render();
         
         
         // Post-Render
+        mUI->post_render();
         mRender->post_render();
 
 
