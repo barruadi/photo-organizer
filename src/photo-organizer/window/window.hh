@@ -5,6 +5,7 @@
 #include "render/ui_context.hh"
 
 #include "ui/photo_view.hh"
+#include "ui/folder_panel.hh"
 
 #include <GLFW/glfw3.h>
 
@@ -26,7 +27,9 @@ namespace nwindow
             std::unique_ptr<nrender::OpenGL_Context> mRender;
             std::unique_ptr<nrender::UI_Context> mUI;
 
+            // Panels
             std::unique_ptr<nui::PhotoView> mPhotoView;
+            std::unique_ptr<nui::FolderPanel> mFolderPanel;
 
         public:
             Window(): isRunning(true), mWindow(nullptr)

@@ -15,6 +15,7 @@ add_executable(Photo_Organizer
     src/photo-organizer/app/application.cc
     src/photo-organizer/window/window.cc
     src/photo-organizer/ui/photo_view.cc
+    src/photo-organizer/ui/folder_panel.cc
 
     ${CMAKE_SOURCE_DIR}/dependencies/imgui/imgui.cpp
     ${CMAKE_SOURCE_DIR}/dependencies/imgui/imgui_draw.cpp
