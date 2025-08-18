@@ -3,7 +3,7 @@
 
 namespace nui
 {
-    void FolderPanel::render()
+    void FolderPanel::render(nui::PhotoView* mPhotoView)
     {
         ImGui::Begin("Folder Panel");
 
@@ -56,7 +56,14 @@ namespace nui
         mSrcDialog.Display();
         if (mSrcDialog.HasSelected())
         {
-            set_source(mSrcDialog.GetSelected().string());
+            auto folderpath  = mSrcDialog.GetSelected().string();
+            set_source(folderpath);
+            
+            // std::cout << "Selected: " << folderpath << std::endl;
+            scan();
+            std::cout << "Selected: " << mFiles[mCurrentIndex].path << std::endl;
+            mPhotoLoadCallBack(mFiles[mCurrentIndex].path);
+            
             mSrcDialog.ClearSelected();
         }
 

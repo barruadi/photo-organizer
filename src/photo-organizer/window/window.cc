@@ -14,6 +14,10 @@ namespace nwindow
         mPhotoView = std::make_unique<nui::PhotoView>();
         mFolderPanel = std::make_unique<nui::FolderPanel>();
 
+        mFolderPanel->set_photo_callback(
+            [this](std::string filepath) { mPhotoView->set_file(filepath); }
+        );
+
         return isRunning;
     }
 
@@ -25,7 +29,7 @@ namespace nwindow
 
         // Render 
         mPhotoView->render();
-        mFolderPanel->render();
+        mFolderPanel->render(mPhotoView.get());
         
         // Post-Render
         mUI->post_render();

@@ -30,7 +30,11 @@ namespace nui
 
             };
 
-            void set_file(const std::optional<std::filesystem::path>& p);
+            void set_file(const std::optional<std::filesystem::path>& p)
+            {
+                mPath = p;
+                imageTexture = load_texture();
+            };
 
             std::string get_filename();
 

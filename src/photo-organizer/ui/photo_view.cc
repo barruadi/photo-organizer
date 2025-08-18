@@ -20,6 +20,7 @@ namespace nui
 
         if (imageTexture)
         {
+            std::cout << "Photo! " << std::endl;
             ImGui::Image((void*)(intptr_t)imageTexture, ImVec2(photoWidth, photoHeight));
         }
 
@@ -28,7 +29,11 @@ namespace nui
 
     GLuint PhotoView::load_texture()
     {
-        unsigned char* data = stbi_load(get_filename().c_str(), &photoWidth, &photoHeight, &photoChannels, 0);
+        unsigned char* data;
+        if (mPath)
+        {
+            data = stbi_load(mPath->string().c_str(), &photoWidth, &photoHeight, &photoChannels, 0);
+        }
 
         if (!data) return 0;
 

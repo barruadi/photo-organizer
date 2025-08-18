@@ -1,6 +1,7 @@
 #pragma once
 
 #include "imgui.h"
+#include "ui/photo_view.hh"
 #include <ImFileBrowser.h>
 #include <iostream>
 
@@ -28,6 +29,9 @@ namespace nui
 
             int mCurrentIndex{-1};
 
+            nui::PhotoView mPhotoView;
+            std::function<void(const std::string&)> mPhotoLoadCallBack;
+
         public:
             FolderPanel():
                 mSrcDialog(ImGuiFileBrowserFlags_SelectDirectory),
@@ -37,7 +41,7 @@ namespace nui
                 mDstDialog.SetTitle("Pick destination");
             };
 
-            void render();
+            void render(nui::PhotoView* mPhotoView);
 
             void scan();
 
@@ -46,6 +50,11 @@ namespace nui
                 mFolderSource = p;
                 scan();
             };
+
+            void set_photo_callback(const std::function<void(const std::string&)>& callback)
+            {
+                mPhotoLoadCallBack = callback;
+            }
 
             static bool move_file(std::filesystem::path& from, std::filesystem::path& to, std::string* err);
 
