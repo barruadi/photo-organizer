@@ -14,6 +14,8 @@ add_executable(Photo_Organizer
     src/photo-organizer/render/ui_context.cc
     src/photo-organizer/app/application.cc
     src/photo-organizer/window/window.cc
+    src/photo-organizer/ui/photo_view.cc
+    src/photo-organizer/ui/folder_panel.cc
 
     ${CMAKE_SOURCE_DIR}/dependencies/imgui/imgui.cpp
     ${CMAKE_SOURCE_DIR}/dependencies/imgui/imgui_draw.cpp
@@ -32,6 +34,8 @@ endif()
 target_include_directories(Photo_Organizer PRIVATE
     ${CMAKE_SOURCE_DIR}/dependencies
     ${CMAKE_SOURCE_DIR}/dependencies/imgui
+    ${CMAKE_SOURCE_DIR}/dependencies/ImGuiFileBrowser
+    ${CMAKE_SOURCE_DIR}/dependencies/stb
     ${CMAKE_SOURCE_DIR}/dependencies/imgui/backends
     ${CMAKE_SOURCE_DIR}/src/photo-organizer
 )

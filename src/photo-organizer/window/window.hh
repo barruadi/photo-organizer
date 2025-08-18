@@ -4,10 +4,14 @@
 #include "render/opengl_context.hh"
 #include "render/ui_context.hh"
 
+#include "ui/photo_view.hh"
+#include "ui/folder_panel.hh"
+
 #include <GLFW/glfw3.h>
 
 namespace nrender {
     class OpenGL_Context;
+    class UI_Context;
 }
 
 namespace nwindow
@@ -19,12 +23,19 @@ namespace nwindow
 
             bool isRunning;
 
+            // Context
             std::unique_ptr<nrender::OpenGL_Context> mRender;
+            std::unique_ptr<nrender::UI_Context> mUI;
+
+            // Panels
+            std::unique_ptr<nui::PhotoView> mPhotoView;
+            std::unique_ptr<nui::FolderPanel> mFolderPanel;
 
         public:
             Window(): isRunning(true), mWindow(nullptr)
             {
                 mRender = std::make_unique<nrender::OpenGL_Context>();
+                mUI = std::make_unique<nrender::UI_Context>();
             }
 
             bool init(int width, int heigth, const std::string& title);
