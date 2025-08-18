@@ -17,6 +17,8 @@ namespace nui
             int photoHeight;
             int photoChannels;
 
+            float drawWidth, drawHeight;
+
             std::optional<std::filesystem::path> mPath;
 
             GLuint imageTexture;

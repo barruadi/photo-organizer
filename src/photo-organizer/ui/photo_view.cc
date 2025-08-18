@@ -20,8 +20,17 @@ namespace nui
 
         if (imageTexture)
         {
-            std::cout << "Photo! " << std::endl;
-            ImGui::Image((void*)(intptr_t)imageTexture, ImVec2(photoWidth, photoHeight));
+            ImVec2 availableScreen = ImGui::GetContentRegionAvail();
+            float scale = std::min(
+                availableScreen.x / static_cast<float>(photoWidth),
+                availableScreen.y / static_cast<float>(photoHeight)
+            );
+
+            drawWidth = static_cast<float>(photoWidth * scale);
+            drawHeight = static_cast<float>(photoHeight * scale);
+
+
+            ImGui::Image((void*)(intptr_t)imageTexture, ImVec2(drawWidth, drawHeight));
         }
 
         ImGui::End();
@@ -29,13 +38,23 @@ namespace nui
 
     GLuint PhotoView::load_texture()
     {
-        unsigned char* data;
-        if (mPath)
+        if (!mPath || mPath->empty()) return 0;
+
+        if (imageTexture != 0)
         {
-            data = stbi_load(mPath->string().c_str(), &photoWidth, &photoHeight, &photoChannels, 0);
+            glDeleteTextures(1, &imageTexture);
+            imageTexture = 0;
         }
 
-        if (!data) return 0;
+        stbi_set_flip_vertically_on_load(false);
+
+        unsigned char* data = stbi_load(mPath->string().c_str(), &photoWidth, &photoHeight, &photoChannels, 0);
+
+        if (!data)
+        {
+            photoWidth = photoHeight = photoChannels = 0;
+            return 0;
+        }
 
         GLuint textureID;
         glGenTextures(1, &textureID);
@@ -46,6 +65,7 @@ namespace nui
 
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, photoWidth, photoHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
         
+        glBindTexture(GL_TEXTURE_2D, 0);
         stbi_image_free(data);
 
         return textureID;
