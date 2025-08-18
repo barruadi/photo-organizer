@@ -37,9 +37,15 @@ namespace nui
             {
                 std::string err;
                 auto src = mFiles[mCurrentIndex].path;
+                std::cout << mFolderDestination[i] << src << std::endl;
+
                 if (move_file(src, mFolderDestination[i], &err))
                 {
                     scan();
+                }
+                else
+                {
+                    ImGui::OpenPopup("Move error");
                 }
             }
             ImGui::PopID();
@@ -114,7 +120,8 @@ namespace nui
         try
         {
             std::error_code ec;
-            std::filesystem::copy_file(from, to, ec);
+            std::filesystem::path target = to / from.filename();
+            std::filesystem::copy_file(from, target, ec);
             if (ec) return false;
             std::filesystem::remove(from, ec);
             if (ec) return false;

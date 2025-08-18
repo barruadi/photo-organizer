@@ -1,5 +1,8 @@
+#pragma once
+
 #include "imgui.h"
 #include <ImFileBrowser.h>
+#include <iostream>
 
 namespace nui
 {
@@ -41,6 +44,7 @@ namespace nui
             void set_source(const std::filesystem::path& p)
             {
                 mFolderSource = p;
+                scan();
             };
 
             static bool move_file(std::filesystem::path& from, std::filesystem::path& to, std::string* err);
