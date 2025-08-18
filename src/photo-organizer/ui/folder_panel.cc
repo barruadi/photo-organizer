@@ -42,6 +42,7 @@ namespace nui
                 if (move_file(src, mFolderDestination[i], &err))
                 {
                     scan();
+                    mPhotoLoadCallBack(mFiles[mCurrentIndex].path);
                 }
                 else
                 {
@@ -59,9 +60,7 @@ namespace nui
             auto folderpath  = mSrcDialog.GetSelected().string();
             set_source(folderpath);
             
-            // std::cout << "Selected: " << folderpath << std::endl;
             scan();
-            std::cout << "Selected: " << mFiles[mCurrentIndex].path << std::endl;
             mPhotoLoadCallBack(mFiles[mCurrentIndex].path);
             
             mSrcDialog.ClearSelected();
